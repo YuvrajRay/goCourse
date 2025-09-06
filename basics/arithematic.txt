@@ -1,0 +1,22 @@
+package main
+
+import "fmt"
+
+func main() {
+	var a int = 5
+	var b int = 3
+	var result int
+
+	result = a + b
+	fmt.Println("Sum is: ", result)
+	result = a - b
+	fmt.Println("Difference is: ", result)
+	result = a / b
+	fmt.Println("Quotient is: ", result)
+	result = a % b
+	fmt.Println("Remainder is: ", result)
+
+	const PI float64 = 22 / 7.0
+	fmt.Println("Value of PI is: ", PI)
+
+}
