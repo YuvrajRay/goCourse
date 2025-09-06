@@ -1,0 +1,17 @@
+package main
+
+const middleName string = "Cane"
+
+func main() {
+	var age int
+	var name string = "Jhon"
+	var name1 = "Jane"
+
+	count := 10
+	lastName := "Smith"
+	// Default values
+	// Numeric : 0
+	//Boolean : False
+	// String : ""
+
+}

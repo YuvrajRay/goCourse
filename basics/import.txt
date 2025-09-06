@@ -1,0 +1,19 @@
+package ba
+
+import (
+	"fmt"
+	net "net/http"
+)
+
+func main() {
+	fmt.Println("Hello GO standard library")
+
+	resp, err := net.Get("http://jsonplaceholder.typicode.com/posts/1")
+	if err != nil {
+		fmt.Printf("Error: %v", err)
+		return
+	}
+	defer resp.Body.Close()
+
+	fmt.Printf("HTTP resp status : %v ", resp.Status)
+}
