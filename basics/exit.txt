@@ -1,0 +1,21 @@
+package basics
+
+import (
+	"fmt"
+	"os"
+)
+
+func main() {
+	// for i := range 10 {
+	// 	if i == 5 {
+	// 		os.exit(10)
+	// 	}
+	// 	fmt.Println(i)
+	// }
+	defer fmt.Println("Deferred statement")
+	fmt.Println("Starting the main function")
+	os.Exit(1)
+
+	//this will never be executed
+	fmt.Println("End of main function")
+}

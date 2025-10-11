@@ -1,0 +1,26 @@
+package basics
+
+import "fmt"
+
+func main() {
+	// func funcName (param1 type1, param2 type2, param3 ...type3) returntype{
+	// 	function body
+	// }
+	// result := sum(1, 4, 3, 4, 5)
+	// fmt.Println(result)
+	statement, value := sum("the sum of 1,2,3 is: ",1,2,3)
+	fmt.Println(statement, value)
+
+	//different but good
+	numbers := [5]int {10,20,30,40,50}
+	returnstring, value := sum("Summing slice: ", numbers[:]...)
+	fmt.Println(returnstring, value)
+}
+
+func sum(returnString string, nums ...int) (string, int) {
+	total := 0
+	for _,num := range nums {
+		total += num
+	}
+	return returnString,total
+}

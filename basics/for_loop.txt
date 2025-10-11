@@ -1,4 +1,4 @@
-package main
+package basic
 
 import "fmt"
 
@@ -40,6 +40,7 @@ func main() {
 	// }
 
 	for i:= range 10{ // same as Python
-		fmt.Println(10 - i)
+		i++
+		fmt.Println(i)
 	}
 }

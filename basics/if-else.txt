@@ -1,0 +1,14 @@
+package basics
+
+import "fmt"
+
+func main() {
+	age := 17
+
+	if age >= 18 {
+		fmt.Println("You are an adult.")
+
+	} else if age < 18 && age > 12 {
+		fmt.Println("You are a teenager!")
+	}
+}

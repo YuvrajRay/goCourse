@@ -1,0 +1,33 @@
+package intermediate
+
+import "fmt"
+
+func main() {
+
+	fmt.Println("The factorial value is :", fac(1))
+	fmt.Println("The sum of digits is:", sumOfDigits(123))
+	fmt.Println("The fib value is: ", fib(6))
+}
+
+func fac(n int) int {
+	if n == 1 || n == 0{
+		return 1
+	}
+	value := n * fac(n-1)
+	return value
+}
+
+func sumOfDigits(n int) int {
+	if n < 10{
+		return n
+	}
+	value := n%10 + sumOfDigits(n/10)
+	return value
+}
+
+func fib(n int) int {
+	if n < 2{
+		return n 
+	}
+	return fib(n-1) + fib(n-2)
+}

@@ -1,0 +1,48 @@
+package intermediate
+
+import "fmt"
+
+func main(){
+	// fmt.Print("Hello")
+	// fmt.Print("World!")
+	// fmt.Print(123.45)
+
+	// fmt.Println("Hello")
+	// fmt.Println("World!")
+	// fmt.Println(123.45)
+
+	// name := "Jhon"
+	// age:= 26
+	// fmt.Printf("name: %s age:%d", name, age)
+
+	// //formatting
+	// s := fmt.Sprint("Hello", "World", 123)
+	// fmt.Println(s)
+
+	// s = fmt.Sprintln("Hello", "World", 123)
+	// fmt.Println(s)
+
+	// //scanning
+	// var name string
+	// var age int
+
+	// fmt.Print("Enter your name and age: ")
+	// // fmt.Scan(&name, &age) //this will keep asking for new values until we give it the values, pressing enter does not skip it
+	// // fmt.Scanln(&name, &age) //stops scanning at the new line, i.e. we have to feed all the values in a line
+	// fmt.Scanf("%s %d", &name ,&age) // expects the value in the exact format as we have written here
+	// fmt.Printf("Name: %s Age: %d \n",name, age)
+
+	//Error formatting function
+	err := checkAge(15)
+	if err != nil{
+		fmt.Println(err)
+	}
+}
+
+
+func checkAge(age int) error {
+	if age < 18{
+		return fmt.Errorf("Too young to drive, age: %d", age)
+	}
+	return nil
+}

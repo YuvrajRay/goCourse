@@ -1,0 +1,30 @@
+package basic
+
+import (
+	"math/rand/v2"
+	"fmt"
+)
+
+func main() {
+	randomNumber := rand.IntN(100)
+	fmt.Println(randomNumber)
+	fmt.Println("Welcome to the game")
+	fmt.Println("I have guessed the number between 0 to 100")
+	fmt.Println("Guess the number")
+
+	var guess int
+	for {
+		fmt.Println("Enter your guess:")
+		fmt.Scanln(&guess)
+
+		//check if the guess is correct
+		if guess == randomNumber{
+			fmt.Println("Congratulation you guess right number")
+			break
+		} else if guess > randomNumber {
+			fmt.Println("Guess is greater, try guessing a lower number")
+		} else {
+			fmt.Println("Guess is lower, try guessing a higher number")
+		}
+	}
+}

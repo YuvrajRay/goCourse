@@ -1,0 +1,21 @@
+package intermediate
+
+import "fmt"
+
+func main() {
+	var ptr *int
+	var a int = 10
+	ptr = &a // referencing
+
+	fmt.Println(a)
+	fmt.Println(ptr) //hex value of the memory location of variable a
+	fmt.Println(*ptr) //* is the dereferencing operator
+	modifyPtr(ptr)
+	fmt.Println(a)
+
+}
+
+func modifyPtr(ptr *int){
+	*ptr++
+
+}

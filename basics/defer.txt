@@ -1,0 +1,19 @@
+package basics
+
+import "fmt"
+
+func main() {
+	process(10)
+}
+
+func process(a int) {
+	defer fmt.Println("Defered value of a is:", a) //this printed 10, this means when this is executed the value was picked out at that point only, but printed later.
+	defer fmt.Println("First defer")
+	defer fmt.Println("Second defer")
+	defer fmt.Println("Third defer")
+
+	a++
+	fmt.Println("Normal execution statement")
+	fmt.Println("Value of a :", a)
+
+}

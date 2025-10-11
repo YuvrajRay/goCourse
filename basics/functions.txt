@@ -1,0 +1,49 @@
+package basics
+
+import "fmt"
+
+func main() {
+	// // func <name> (pareter list) (return type/s) {
+	// // body of function
+	// // return value}
+	// result := add(5, 4)
+	// fmt.Println(result)
+
+	// func(a int) {
+	// 	fmt.Println("Hello Annonymous function", a)
+	// }(5)
+
+	// greet := func() {
+	// 	fmt.Println("Hello World!!!")
+	// }
+	// greet()
+
+	// operation := add
+	// result = operation(4, 2)
+	// fmt.Println(result)
+
+	//passsing a function as an argument
+	result := applyOperation(5,4,add)
+	fmt.Println(result)
+
+	multiplyBy2 := createMultiplier(2)
+	result = multiplyBy2(6)
+	fmt.Println(result)
+}
+
+
+func add(a, b int) int {
+	return a + b
+}
+
+// a function that takes a function as a argument.
+func applyOperation(x int, y int, operation func(int, int) int) int {
+	return operation(x, y)
+}
+
+// another function that returns a function
+func createMultiplier(factor int) func(int) int {
+	return func(x int) int {
+		return x * factor
+	}
+}

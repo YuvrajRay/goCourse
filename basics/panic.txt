@@ -1,0 +1,22 @@
+package basics
+
+import "fmt"
+
+func main() {
+	//panic(interface{})
+	// process(10)
+	process(-1)
+	// process(20)
+}
+
+func process(input int) {
+	defer fmt.Println("Deferred 1")
+	defer fmt.Println("Deferred 2")
+	if input < 0 {
+		fmt.Println("Before panic")
+		panic("input must be a non negative number")
+	}
+	fmt.Println("Processing input:",input)
+
+}
+//in case of panic, it first deferred and then paniced. 

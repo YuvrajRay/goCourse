@@ -1,0 +1,43 @@
+package basics
+
+import (
+	"errors"
+	"fmt"
+)
+
+func main() {
+	q, r := divide(5, 2)
+	fmt.Println(q, r)
+
+	val, err := compare(3,3)
+	if err != nil {
+		fmt.Println(err)
+	} else {
+		fmt.Println(val)
+	}
+
+}
+
+// func divide(a, b int) (int, int) {
+// 	quotient := a / b
+// 	remainder := a % b
+// 	return quotient, remainder
+// }
+
+func divide(a,b int) (quotient int, remainder int){
+	quotient = a / b
+	remainder = a % b
+	return // no need to explicitly give values inrturn, since we have named the variables in the return. It will accept them in their own.
+}
+
+
+
+func compare (a, b int) (string, error){
+	if (a > b){
+		return "a is greater that b",nil
+	} else if (a < b){
+		return "b is greater that a", nil
+	} else {
+		return "", errors.New("Equal value found")
+	}
+}

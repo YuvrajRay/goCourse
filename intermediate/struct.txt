@@ -1,0 +1,85 @@
+package intermediate
+
+import "fmt"
+
+type Person struct {
+	firstName string
+	lastName  string
+	age       int
+	address   Address
+	PhoneHomeCell //embedded anonymous field
+}
+type Address struct {
+	city    string
+	country string
+}
+type PhoneHomeCell struct {
+	home string
+	cell string
+}
+
+func (p Person) FullName() string {
+	return p.firstName + " " + p.lastName
+}
+
+func (p *Person) AgeIncrement() {
+	p.age++
+}
+
+func main() {
+
+	p1 := Person{
+		firstName: "Jhon",
+		lastName:  "Doe",
+		age:       30,
+		address: Address{
+			city:    "Ranchi",
+			country: "India",
+		},
+		PhoneHomeCell: PhoneHomeCell{
+			home: "123123123",
+			cell: "545244234",
+		},
+	}
+	p2 := Person{
+		firstName: "Anne",
+		age:       20,
+	}
+	// p2.address.city = "Bangalore"
+	// p2.address.country = "India"
+	fmt.Println(p1.firstName, p1)
+	fmt.Println(p2.firstName, p2)
+	fmt.Println(p2.FullName())
+
+	fmt.Println("Before increment", p1.age)
+	p1.AgeIncrement()
+	fmt.Println("After increment", p1.age)
+	fmt.Println(p1.PhoneHomeCell)
+	fmt.Println(p1.home)
+	fmt.Println(p1.cell)
+
+	//annonymous structs, structs that do not have predefined struct name
+	user := struct {
+		username string
+		age      int
+	}{
+		username: "Yuvraj",
+		age:      25,
+	}
+	fmt.Println(user)
+
+	//methods,
+
+	//embedding- Go allows embedding structs inside other structs. This allows for creating a composition of structs
+
+	//we can define structs with annonymous fields
+
+	//comparing structs : structs are comparable if all their fields are comparable.
+	fmt.Println(p1 == p2)
+	p3 := Person{
+		firstName: "Anne",
+		age:       20,
+	}
+
+	fmt.Println(p3 == p2)
+}

@@ -1,0 +1,60 @@
+package intermediate
+
+import "fmt"
+
+func main() {
+	//General formatting verbs
+	// i := 12_12_215.52_12
+	// string := "Hello World"
+
+	// fmt.Printf("%v\n", i)
+	// fmt.Printf("%#v\n", i)
+	// fmt.Printf("%T\n", i)
+	// fmt.Printf("%v%%\n", i)
+
+	// fmt.Printf("%v\n", string)
+	// fmt.Printf("%#v\n", string)
+	// fmt.Printf("%T\n", string)
+
+	// //Integer formatting
+	// int := 18
+	// fmt.Printf("%b\n", int)
+	// fmt.Printf("%d\n", int)
+	// fmt.Printf("%+d\n", int)
+	// fmt.Printf("%o\n", int) //octadecimal representation
+	// fmt.Printf("%O\n", int)
+	// fmt.Printf("%x\n", int) //hexadecial value
+	// fmt.Printf("%X\n", int)
+	// fmt.Printf("%#x\n", int)
+	// fmt.Printf("%4d\n", int) //pads the value, adds 4 to left
+	// fmt.Printf("%-4d\n", int) //right
+	// fmt.Printf("%04d\n", int) //pads with 0's
+
+	//string
+	// txt := "World"
+
+	// fmt.Printf("%s\n", txt)
+	// fmt.Printf("%q\n", txt)
+	// fmt.Printf("%8s\n", txt) //justify
+	// fmt.Printf("%-8s\n", txt) //justify
+	// fmt.Printf("%x\n", txt)
+	// fmt.Printf("% x\n", txt)
+
+	//boolean
+
+	// t:= true
+	// f := false
+
+	// fmt.Printf("%t\n", t)
+	// fmt.Printf("%v\n",t)
+	// fmt.Printf("%t\n", f)
+
+	//float
+	flt := 9.18
+
+	fmt.Printf("%e\n", flt)
+	fmt.Printf("%f\n", flt)
+	fmt.Printf("%.2f\n", flt)
+	fmt.Printf("%6.2f\n", flt)
+	fmt.Printf("%g\n", flt)
+}

@@ -1,0 +1,37 @@
+package basics
+
+import "fmt"
+
+func main() {
+	// day := "Monday"
+
+	// switch day {
+	// case "Monday", "Tuesday", "Wednesday", "Thursday":
+	// 	fmt.Println("Its a weekday")
+	// 	// fallthrough
+	// case "Friday", "Saturday", "Sunday":
+	// 	fmt.Println("Its weekend")
+	// }
+
+	checkType(10)
+	checkType("Hello")
+	checkType(true)
+	checkType(10.0)
+
+}
+
+
+func checkType(x interface{}) {
+	switch x.(type) {
+	case int:
+		fmt.Println("It is in integer")
+	case float32:
+		fmt.Println("It is a float32")
+	case float64:
+		fmt.Println("It is a float64")
+	case string:
+		fmt.Println("It is a string")
+	default:
+		fmt.Println("Unknown type")
+	}
+}

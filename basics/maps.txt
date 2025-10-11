@@ -1,0 +1,55 @@
+package basics
+
+import (
+	"fmt"
+	"maps"
+)
+
+func main() {
+	//var mapVariable map[keyTYpe]valueType
+	//mapVariable = make(map[keyTYpe]valueType)
+
+	//using a map literal
+	// mapVariable = map[keyType]valueType {
+	// 	key1:value1,
+	// 	key2:value2
+	// }
+
+	// myMap := make(map[string]int)
+	// myMap["key1"] = 10
+	// myMap["code"] = 18
+
+	// fmt.Println(myMap)
+	// fmt.Println(myMap["key2"])
+
+	// //if a key does not exist, then zero value of the type of value is returned
+
+	// delete(myMap,"key1")
+	// fmt.Println(myMap)
+
+	// // clear(myMap)
+	// // fmt.Println(myMap)
+
+	// value, err := myMap["key1"]
+	// fmt.Println(value)
+	// fmt.Println("error", err)
+
+	myMap2 := map[string]int{"a": 1, "b": 2, "c": 3}
+	fmt.Println(myMap2)
+
+	myMap3 := map[string]int{"a": 1, "b": 2, "c": 3}
+
+	if maps.Equal(myMap3, myMap2) {
+		fmt.Println("map2 and map3 are equal")
+	}
+
+	for k, v:= range myMap2{
+		fmt.Printf("Key: %v and value : %v\n", k, v)
+	}
+
+	var myMap map[int]int //initiate a nil map
+	fmt.Println(myMap)
+	myMap[1] = 10  //feeding a value into nil map will result in panic. A map must be declared and the initialized for it to accept values.
+	fmt.Println(myMap)
+
+}

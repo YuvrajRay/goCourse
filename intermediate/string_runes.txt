@@ -1,0 +1,50 @@
+package intermediate
+
+import (
+	"fmt"
+	"unicode/utf8"
+)
+
+func main() {
+	message := "Hello\ngo"
+	mes1 := "Hello \t go"
+	mes2 := "Hello \rgo!"
+	rawMessage := `Hello \n go`
+	fmt.Println(message)
+	fmt.Println(rawMessage)
+	fmt.Println(mes1)
+	fmt.Println(mes2)
+
+	fmt.Println("The first character in message is:", message[0]) //ASCII value of H
+
+	greeting := "Hello"
+	name := "Alice"
+	msg := greeting + " "+ name
+	fmt.Println(msg)
+
+	str1:= "apple"
+	str2:= "banana"
+	str3 := "app"
+	fmt.Println(str1 > str2)
+	fmt.Println(str3 < str1)
+
+	for _, char := range message{
+		// fmt.Printf("i: %d char: %c\n", i, char)
+		fmt.Printf("%x\n", char)
+	}
+
+	fmt.Println("Rune count", utf8.RuneCountInString(msg))
+
+	//rune is an alias for int32 i.e. rune is not string but an integer value
+
+	var ch rune = 'a' //single quote is for rune
+	jch := '日'
+	fmt.Printf("%c, %c",ch, jch)
+
+	cstr := string(ch)
+	fmt.Printf("Type of cstr is: %T", cstr)
+
+	const NIHONGO = "日本語" //Japanese
+	fmt.Println(NIHONGO)
+
+}
