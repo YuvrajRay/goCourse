@@ -1,0 +1,46 @@
+package intermediate
+
+import "fmt"
+
+//allows a struct to inherit fields and methods from another struct type
+
+type person struct {
+	name string
+	age  int
+}
+
+type Employee struct {
+	person //embedded structy, annonymous field
+	// eemployeeInfo person //named field
+	empID  string
+	salary float64
+}
+
+func (p person) introduce() {
+	fmt.Printf("Hi, I'm %s and I'm %d years old\n", p.name, p.age)
+}
+
+//methods can be overridden by re defining them in the outer struct
+
+func (e Employee) introduce() {
+	fmt.Printf("Hi, I'm %s, employee ID: %s and I earn %.2f.\n", e.name, e.empID, e.salary)
+}
+
+func main() {
+	emp := Employee{
+		person: person{name: "Jhon", age: 30},
+		empID:  "E001", salary: 50000,
+	}
+	fmt.Println("Name:", emp.name) //accessing the embedded struct field emp.person.name without having to go through the person struct
+	//this is known as struct promotion
+	fmt.Println("Age:", emp.age)
+	fmt.Println("Emp ID:", emp.empID)
+	fmt.Println("Salary:", emp.salary)
+
+	emp.introduce() //introduce is a function of person, but we are able to use it even with emp
+
+}
+
+
+//field promotion only happens when we use annonymous function
+//for case of named field we need to use . operator to access the values

@@ -1,4 +1,4 @@
-package main
+package intermediate
 
 //An interface in go is a way to define a set of methods that other types must implement them to be considered to be a type which can use the interface
 
