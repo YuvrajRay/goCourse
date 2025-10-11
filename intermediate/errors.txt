@@ -1,0 +1,85 @@
+package intermediate
+
+import (
+	"errors"
+	"fmt"
+)
+
+//error represented by error interface, which is a built-in type used to indiacte presence of error condition
+//errors are generally created using the error package, or error interface
+
+func sqrt(x float64) (float64, error) {
+	if x < 0 {
+		return 0, errors.New("Math: square root of a negative number")
+	}
+	// compute the square root
+	return 1, nil
+}
+func process(data []byte) error {
+	if len(data) == 0 {
+		return errors.New("Error: Empty data")
+	}
+	//Process data
+	return nil
+}
+
+func main() {
+	// result, err := sqrt(16)
+	// if err != nil {
+	// 	fmt.Println(err)
+	// 	return
+	// }
+	// fmt.Println(result)
+
+	// res1, err1 := sqrt(-1)
+	// if err1 != nil {
+	// 	fmt.Println(err1)
+	// 	return
+	// }
+	// fmt.Println(res1)
+
+	// data := []byte{}
+	// if err := process(data); err != nil {
+	// 	fmt.Println(err)
+	// 	return
+	// }
+	// fmt.Println("Data Processed Successfully")
+
+	// --- error interface of builtin package
+	// err1 := eProcess()
+	// if err1 != nil {
+	// 	fmt.Println(err1)
+	// 	return
+	// }
+	// fmt.Println("Data Processed Successfully")
+	err := readData()
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
+	fmt.Println("Data read successfully.")
+
+}
+
+type myError struct {
+	message string
+}
+
+func (m *myError) Error() string {
+	return fmt.Sprintf("Error: %s", m.message)
+}
+func eProcess() error {
+	return &myError{"Custom error message"}
+}
+
+func readData() error {
+	err := readConfig()
+	if err != nil {
+		return fmt.Errorf("readData: %w", err)
+	}
+	return nil
+}
+
+func readConfig() error {
+	return errors.New("config error")
+}
