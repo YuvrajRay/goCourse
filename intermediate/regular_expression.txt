@@ -1,0 +1,57 @@
+package main
+
+import (
+	"fmt"
+	"regexp"
+)
+
+func main() {
+	fmt.Println("He said, \"I am great\"")
+	fmt.Println(`He said. "I am great"`)
+
+	// COmpile a regex pattern to match email address
+	re := regexp.MustCompile(`[a-zA-Z0-9._+%-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}`) // - represents range, so if we want to have - in the string we have to write the - at the last part.
+
+	//test strings
+	email1 := "user@gmail.com"
+	email2 := "invalid email"
+
+	//match
+	fmt.Println("Email1:", re.MatchString(email1))
+	fmt.Println("Email1:", re.MatchString(email2))
+
+	// Capturing Groups
+	// Compile a regex pattern to capture date components
+	re = regexp.MustCompile(`(\d{4})-(\d{2})-(\d{2})`)
+
+	//test string
+	date := "2024-07-30"
+
+	//find all submatches
+	submatches := re.FindStringSubmatch(date)
+	fmt.Println(submatches)
+	fmt.Println(submatches[0])
+	fmt.Println(submatches[1])
+	fmt.Println(submatches[2])
+	fmt.Println(submatches[3])
+
+	// Target string
+	str := "Hello World"
+	re = regexp.MustCompile(`[aeiou]`)
+
+	result := re.ReplaceAllString(str, "*")
+	fmt.Println(result)
+
+	// i - case insensitive
+	// m - multi line modal
+	// s - dot matches all
+
+	re = regexp.MustCompile(`(?i)go`)
+
+	// test string
+	txt := "Golang is going great"
+
+	//match
+	fmt.Println("Match:", re.MatchString(txt))
+
+}
